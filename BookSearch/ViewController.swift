@@ -77,12 +77,7 @@ class ViewController: UIViewController {
         
         if filteredBooks.0.count != 0 {
             if pageIndex < 0 {
-                let alert = UIAlertController(title: "알림", message: "첫 페이지입니다", preferredStyle: .alert)
-                let okButton = UIAlertAction(title: "확인", style: .default)
-                
-                alert.addAction(okButton)
-                
-                present(alert, animated: true)
+                showAlert(title: "알림", message: "첫 페이지입니다")
                 
                 pageIndex = 0
             } else {
@@ -92,12 +87,7 @@ class ViewController: UIViewController {
             }
         } else if filteredBooks.1.count != 0 {
             if pageIndex < 0 {
-                let alert = UIAlertController(title: "알림", message: "첫 페이지입니다", preferredStyle: .alert)
-                let okButton = UIAlertAction(title: "확인", style: .default)
-                
-                alert.addAction(okButton)
-                
-                present(alert, animated: true)
+                showAlert(title: "알림", message: "첫 페이지입니다")
                 
                 pageIndex = 0
             } else {
@@ -113,12 +103,7 @@ class ViewController: UIViewController {
         
         if filteredBooks.0.count != 0 {
             if pageIndex > filteredBooks.0.count - 1 {
-                let alert = UIAlertController(title: "알림", message: "마지막 페이지입니다", preferredStyle: .alert)
-                let okButton = UIAlertAction(title: "확인", style: .default)
-                
-                alert.addAction(okButton)
-                
-                present(alert, animated: true)
+                showAlert(title: "알림", message: "마지막 페이지입니다")
                 
                 pageIndex -= 1
             } else {
@@ -128,12 +113,7 @@ class ViewController: UIViewController {
             }
         } else if filteredBooks.1.count != 0 {
             if pageIndex > filteredBooks.1.count - 1 {
-                let alert = UIAlertController(title: "알림", message: "마지막 페이지입니다", preferredStyle: .alert)
-                let okButton = UIAlertAction(title: "확인", style: .default)
-                
-                alert.addAction(okButton)
-                
-                present(alert, animated: true)
+                showAlert(title: "알림", message: "마지막 페이지입니다")
                 
                 pageIndex -= 1
             } else {
@@ -170,18 +150,12 @@ class ViewController: UIViewController {
         // 필터링된 책 작가
         let filteredBooksByAuthor = books.filter { book in
             guard let authors = book.author else {
-                authorButton.setTitle("작가 미상", for: .normal)
-                
                 return false
             }
             
-            for author in authors {
-                if author.contains(searchTextField.text!) {
-                    return authors.contains(searchTextField.text!)
-                }
+            return authors.contains { author in
+                author.contains(searchTextField.text!)
             }
-            
-            return false
         }
         
         return (filteredBooksByTitle, filteredBooksByAuthor)
@@ -300,5 +274,16 @@ class ViewController: UIViewController {
         searchTextField.clipsToBounds = true
         searchTextField.layer.cornerRadius = 12
         searchButton.layer.cornerRadius = 12
+    }
+}
+
+extension ViewController {
+    private func showAlert(title: String, message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        let okButton = UIAlertAction(title: "확인", style: .default)
+        
+        alert.addAction(okButton)
+        
+        present(alert, animated: true)
     }
 }
